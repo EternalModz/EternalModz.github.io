@@ -109,19 +109,50 @@ a:focus-visible {
   cursor: default;
 }
 
-.page-nav {
-  padding-top: 14px;
-  padding-bottom: 14px;
+.site-navbar {
+  padding: 12px 0;
+  border-bottom: 1px solid #252525;
+  background: #0b0b0b;
 }
 
-.home-link {
-  display: inline-block;
-  padding: 8px 12px;
-  text-decoration: none;
-}
-
-.home-link:hover {
+.site-navbar .navbar-brand {
   color: #ff8000;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.site-navbar .navbar-brand:hover,
+.site-navbar .navbar-brand:focus {
+  color: #ff9a33;
+}
+
+.site-navbar .nav-link {
+  padding: 7px 10px;
+  border-radius: 5px;
+  color: #a8a8a8;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link:focus,
+.site-navbar .nav-link.active {
+  color: #f3f4f6;
+  background: rgba(255, 128, 0, 0.1);
+}
+
+.site-navbar .nav-link.active {
+  color: #ff8000;
+}
+
+.site-navbar .navbar-toggler {
+  padding: 4px 6px;
+  border: 0;
+}
+
+.site-navbar .navbar-toggler:focus {
+  box-shadow: 0 0 0 2px rgba(255, 128, 0, 0.35);
 }
 
 .project-main {
@@ -183,6 +214,12 @@ img {
   font-style: italic;
 }
 
+@media (max-width: 991.98px) {
+  .site-navbar .navbar-nav {
+    padding-top: 8px;
+  }
+}
+
 @media (max-width: 575.98px) {
   .site-header {
     min-height: 220px;
@@ -190,10 +227,5 @@ img {
 
   .home-content {
     margin-top: 36px;
-  }
-
-  .page-nav {
-    padding-left: 8px;
-    padding-right: 8px;
   }
 }
