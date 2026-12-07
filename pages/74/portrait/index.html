@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="P5.js portrait project created for Course 74.">
+  <title>P5.js Portrait | Course 74 Portfolio</title>
+  <link rel="stylesheet" href="../assets/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .code-view code[class*="language-"] {
+      color: #dedede;
+      font: inherit;
+      text-shadow: none;
+    }
+
+    .code-view .token.comment,
+    .code-view .token.prolog,
+    .code-view .token.doctype,
+    .code-view .token.cdata {
+      color: #7f8c8d;
+      font-style: italic;
+    }
+
+    .code-view .token.punctuation {
+      color: #b8b8b8;
+    }
+
+    .code-view .token.keyword,
+    .code-view .token.operator {
+      color: #ff7ab2;
+    }
+
+    .code-view .token.function {
+      color: #82d2ff;
+    }
+
+    .code-view .token.number,
+    .code-view .token.boolean {
+      color: #c7a0ff;
+    }
+
+    .code-view .token.string,
+    .code-view .token.char,
+    .code-view .token.attr-value {
+      color: #b9e67c;
+    }
+
+    .code-view .token.variable,
+    .code-view .token.parameter {
+      color: #ffd580;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark site-navbar" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand" href="../index.html">Course 74</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="../index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="../glitch-art/index.html">Glitch Art</a></li>
+          <li class="nav-item"><a class="nav-link" href="../meme-mashup/index.html">Meme Mashup</a></li>
+          <li class="nav-item"><a class="nav-link" href="../minecraft/index.html">Minecraft</a></li>
+          <li class="nav-item"><a class="nav-link" href="../minecraft-3d-print/index.html">3D Print</a></li>
+          <li class="nav-item"><a class="nav-link" href="../net-art/index.html">Net Art</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="../portrait/index.html">Portrait</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container project-main portrait-main">
+    <h1 class="page-title">P5.js Portrait</h1>
+
+    <section class="code-panel" aria-labelledby="codeTitle">
+      <div class="code-panel-header">
+        <h2 class="code-panel-title" id="codeTitle">P5.js Code</h2>
+        <button class="copy-code-button" id="copyCode" type="button">Copy code</button>
+      </div>
+      <pre class="code-view" tabindex="0"><code id="portraitCode" class="language-javascript">function setup() {
+  createCanvas(500, 600);
+}
+
+function draw() {
+  drawRoom();
+  drawPortrait();
+}
+
+function drawRoom() {
+  background(43,33,31);
+  noStroke();
+
+  // room
+  fill(57,43,40); rect(0,0,500,430);
+  fill(120,65,35,28); ellipse(420,330,280,300);
+  fill(170,88,42,18); ellipse(420,370,190,220);
+  fill(42,32,30); rect(0,430,500,170);
+  fill(72,54,47); rect(0,423,500,9);
+
+  // window
+  fill(28,24,24); rect(24,62,168,205);
+  fill(82,61,51); rect(28,66,160,197);
+  fill(25,44,72); rect(38,76,140,175);
+
+  fill(218,225,220); ellipse(151,108,24);
+  fill(25,44,72); ellipse(158,103,21);
+
+  fill(174,193,211);
+  path([
+    [38,217],
+    [63,207,88,211,111,220],
+    [136,227,157,214,178,219],
+    [178,251],[38,251]
+  ]);
+
+  fill(220,229,238);
+  dots([
+    [52,99,4],[78,121,5],[106,94,4],[136,113,5],[163,91,4],
+    [61,151,4],[92,171,5],[121,145,4],[152,180,5],[49,198,5],
+    [81,213,4],[119,199,5],[160,226,4]
+  ]);
+
+  fill(72,54,47);
+  rect(103,76,10,175);
+  rect(38,159,140,10);
+
+  fill(91,67,54); rect(18,255,180,14);
+
+  // fireplace
+  fill(64,46,40); rect(338,260,147,220);
+
+  stroke(76,54,46); strokeWeight(2);
+  lines([
+    [338,295,485,295],[338,345,360,345],[465,345,485,345],
+    [338,455,485,455],[372,260,372,310],[451,260,451,310]
+  ]);
+  noStroke();
+
+  fill(93,65,51); rect(323,244,177,23);
+  fill(111,76,57); rect(330,241,163,7);
+  fill(70,49,42); rect(345,442,135,20);
+  fill(19,16,16); rect(359,309,107,133);
+
+  fill(150,67,31,70); ellipse(412,398,92,70);
+  fill(207,94,34,45); ellipse(412,385,65,95);
+
+  stroke(72,42,28); strokeWeight(9);
+  lines([[381,422,434,402],[396,402,448,422]]);
+  noStroke();
+
+  // fire
+  fill(230,105,38);
+  path([
+    [390,415],[401,376],[410,398],[421,355],
+    [429,397],[441,373],[439,416]
+  ]);
+
+  fill(255,180,66);
+  path([[401,411],[410,389],[417,402],[425,378],[431,412]]);
+
+  fill(242,140,52);
+  dots([[397,354,4],[434,340,3],[418,326,3]]);
+}
+
+function drawPortrait() {
+  noStroke();
+
+  // neck
+  fill(150,92,70);
+  push();
+  translate(250,399);
+  rotate(0.04);
+  rectMode(CENTER);
+  rect(0,0,100,118,28);
+  pop();
+
+  // hoodie
+  fill(24);
+  path([
+    [0,600],[0,538],
+    [48,500,88,465,132,446],
+    [170,431,204,432,230,447],
+    [245,458,255,458,270,447],
+    [296,432,330,431,368,446],
+    [412,465,452,500,500,538],
+    [500,600]
+  ]);
+
+  fill(18);
+  path([
+    [138,450],
+    [162,421,195,407,225,430],
+    [240,443,260,443,275,430],
+    [305,407,338,421,362,450],
+    [332,467,298,476,250,476],
+    [202,476,168,467,138,450]
+  ]);
+
+  // folds
+  noFill();
+  stroke(38); strokeWeight(3);
+  curves([
+    [112,470,145,488,158,520,165,560],
+    [388,470,355,488,342,520,335,560],
+    [190,505,215,515,225,540,228,575],
+    [310,505,285,515,275,540,272,575]
+  ]);
+
+  strokeWeight(2);
+  curves([
+    [190,572,220,558,280,558,310,572],
+    [118,458,145,447,170,442,195,443],
+    [305,443,330,442,355,447,382,458]
+  ]);
+
+  // strings
+  stroke(250); strokeWeight(4); strokeCap(ROUND);
+  lines([[235,452,225,562],[265,452,278,562]]);
+  noStroke();
+
+  fill(52);
+  dots([[235,452,9,7],[265,452,9,7]]);
+
+  fill(190);
+  rectMode(CENTER);
+  rect(225,566,7,14,3);
+  rect(278,566,7,14,3);
+  rectMode(CORNER);
+
+  // face
+  push();
+  translate(250,270);
+  rotate(0.04);
+  scale(0.92);
+
+  // ears
+  fill(163,96,74);
+  dots([[-97,-1,23,41],[97,-1,23,41]]);
+
+  fill(137,76,62);
+  dots([[-97,0,9,22],[97,0,9,22]]);
+
+  fill(181,109,82,50);
+  dots([[-94,-7,4,12],[94,-7,4,12]]);
+
+  // head
+  fill(170,105,80);
+  path([
+    [-66,-122],
+    [-86,-109,-98,-80,-100,-48],
+    [-99,-15,-91,18,-80,40],
+    [-75,60,-68,77,-58,93],
+    [-45,111,-23,129,4,133],
+    [30,129,50,111,62,94],
+    [73,77,79,60,81,40],
+    [91,17,98,-16,98,-48],
+    [96,-80,85,-109,64,-122],
+    [35,-137,-36,-137,-66,-122]
+  ]);
+
+  // shading
+  fill(146,84,67,45);
+  ellipse(63,17,28,72);
+  ellipse(-61,26,20,48);
+
+  fill(190,120,91,28);
+  ellipse(-24,12,34,62);
+
+  // beard
+  fill(48,30,25);
+  path([
+    [-79,40],
+    [-78,63,-69,87,-54,105],
+    [-37,123,-17,132,4,134],
+    [25,132,45,123,60,104],
+    [74,87,80,63,80,40],
+    [68,53,60,67,53,80],
+    [42,96,24,106,4,109],
+    [-17,107,-34,97,-46,80],
+    [-57,67,-66,52,-79,40]
+  ]);
+
+  fill(170,105,80);
+  path([
+    [-50,35],
+    [-43,50,-39,62,-32,72],
+    [-24,83,-11,90,4,92],
+    [19,90,32,83,41,72],
+    [48,62,52,50,56,35],
+    [38,46,21,50,4,50],
+    [-15,50,-32,46,-50,35]
+  ]);
+
+  fill(48,30,25);
+  path([
+    [-43,79],
+    [-33,88,-18,95,4,97],
+    [24,95,39,88,48,79],
+    [44,96,30,112,5,117],
+    [-20,114,-37,97,-43,79]
+  ]);
+
+  // eyes
+  fill(232,207,195);
+
+  path([
+    [-63,-18],
+    [-52,-26,-37,-27,-23,-18],
+    [-36,-11,-50,-10,-63,-18]
+  ]);
+
+  path([
+    [21,-21],
+    [33,-29,47,-29,58,-21],
+    [47,-14,34,-13,21,-21]
+  ]);
+
+  fill(35,23,21);
+  dots([[-42,-18,15,16],[40,-21,14,15]]);
+
+  fill(7);
+  dots([[-42,-18,7,8],[40,-21,7,8]]);
+
+  fill(245);
+  dots([[-39,-21,3],[43,-24,3]]);
+
+  noFill();
+  stroke(102,59,48,90); strokeWeight(1.2);
+  curves([
+    [-63,-18,-51,-27,-36,-26,-23,-18],
+    [21,-21,33,-29,47,-29,58,-21]
+  ]);
+
+  // brows
+  stroke(55,34,28); strokeWeight(5);
+  curves([
+    [-66,-43,-53,-48,-37,-48,-22,-43],
+    [20,-46,33,-51,47,-51,59,-46]
+  ]);
+  noStroke();
+
+  // nose
+  noFill();
+  stroke(126,72,58); strokeWeight(2);
+  bezier(2,-18,2.5,-5,3,12,4,30);
+  noStroke();
+
+  fill(153,88,68);
+  path([
+    [4,30],
+    [8,30,12,32,14,35],
+    [18,37,19,40,18,43],
+    [17,46,13,48,8,48],
+    [5,49,2,49,-1,48],
+    [-5,49,-9,46,-9,43],
+    [-10,40,-7,37,-4,35],
+    [-1,33,2,33,4,30]
+  ]);
+
+  fill(181,110,83,95);
+  ellipse(5,36,5,3);
+
+  noFill();
+  stroke(74,42,38); strokeWeight(1.4);
+  curves([
+    [-7,43,-5,41,-2,41,0,43],
+    [9,43,11,41,14,41,16,43]
+  ]);
+
+  stroke(108,59,49); strokeWeight(1.1);
+  bezier(-7,45,-2,48,12,48,17,45);
+  noStroke();
+
+  // mouth
+  fill(105,58,55);
+  path([
+    [-27,69],
+    [-17,66,-8,67,1,70],
+    [9,68,18,67,28,68],
+    [20,72,10,73,1,73],
+    [-9,73,-18,72,-27,69]
+  ]);
+
+  fill(126,72,66);
+  path([
+    [-25,71],
+    [-15,74,-6,76,2,75],
+    [13,75,21,72,28,68],
+    [24,77,14,80,3,80],
+    [-8,80,-18,77,-25,71]
+  ]);
+
+  noFill();
+  stroke(73,40,39); strokeWeight(2);
+  curves([
+    [-26,70,-14,73,-5,72,2,72],
+    [2,72,13,74,28,68]
+  ]);
+  noStroke();
+
+  drawHair();
+  pop();
+}
+
+function drawHair() {
+  // hair
+  fill(20);
+
+  path([
+    [-101,-54],[-106,-82],[-99,-108],[-88,-123],[-80,-126],
+    [-76,-138],[-69,-130],[-60,-146],[-53,-134],[-43,-151],
+    [-36,-137],[-25,-154],[-18,-140],[-9,-157],[0,-142],
+    [9,-157],[18,-140],[25,-154],[36,-137],[43,-151],
+    [53,-134],[60,-146],[69,-130],[76,-138],[80,-126],
+    [88,-123],[99,-108],[106,-82],[101,-54],
+    [89,-59,82,-55,76,-48],
+    [61,-65,44,-75,27,-79],
+    [8,-83,-11,-83,-29,-79],
+    [-47,-75,-64,-66,-79,-48],
+    [-87,-50,-95,-52,-101,-54]
+  ]);
+
+  sideHair();
+
+  push();
+  scale(-1,1);
+  sideHair();
+  pop();
+
+  // texture
+  stroke(38); strokeWeight(2);
+  lines([
+    [-53,-126,-45,-136],
+    [-26,-134,-18,-145],
+    [23,-137,31,-147],
+    [49,-128,57,-139]
+  ]);
+  noStroke();
+
+  // might add another hair line later
+}
+
+function sideHair() {
+  path([
+    [-101,-91],
+    [-106,-75,-106,-57,-101,-42],
+    [-98,-34,-94,-31,-90,-34],
+    [-92,-50,-92,-66,-89,-82],
+    [-93,-88,-97,-91,-101,-91]
+  ]);
+}
+
+// helpers
+function dots(a) {
+  for (let p of a)
+    p.length == 3
+      ? ellipse(p[0],p[1],p[2])
+      : ellipse(p[0],p[1],p[2],p[3]);
+}
+
+function lines(a) {
+  for (let p of a)
+    line(p[0],p[1],p[2],p[3]);
+}
+
+function curves(a) {
+  for (let p of a)
+    bezier(p[0],p[1],p[2],p[3],p[4],p[5],p[6],p[7]);
+}
+
+function path(a) {
+  beginShape();
+
+  for (let p of a) {
+    if (p.length == 2)
+      vertex(p[0],p[1]);
+    else
+      bezierVertex(p[0],p[1],p[2],p[3],p[4],p[5]);
+  }
+
+  endShape(CLOSE);
+}
+</code></pre>
+    </section>
+
+    <section class="portrait-showcase" aria-labelledby="portraitTitle">
+      <h2 class="portrait-image-title" id="portraitTitle">Course 74 Portrait</h2>
+      <figure>
+        <img class="portrait-image" src="../assets/portrait/Course74_Portrait_EternalModz.png" alt="Course 74 P5.js portrait by EternalModz" decoding="async">
+      </figure>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1.30.0/prism.min.js"></script>
+  <script>
+    const code = document.getElementById('portraitCode');
+    const sourceCode = code.textContent;
+    const copyButton = document.getElementById('copyCode');
+
+    if (window.Prism && Prism.languages.javascript) {
+      code.innerHTML = Prism.highlight(sourceCode, Prism.languages.javascript, 'javascript');
+    } else {
+      code.textContent = sourceCode;
+    }
+
+    copyButton.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(sourceCode);
+      } catch {
+        const fallback = document.createElement('textarea');
+        fallback.value = sourceCode;
+        fallback.setAttribute('readonly', '');
+        fallback.style.position = 'fixed';
+        fallback.style.opacity = '0';
+        document.body.appendChild(fallback);
+        fallback.select();
+        document.execCommand('copy');
+        fallback.remove();
+      }
+
+      copyButton.textContent = 'Copied!';
+      setTimeout(() => copyButton.textContent = 'Copy code', 1400);
+    });
+  </script>
+  <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>

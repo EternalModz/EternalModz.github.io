@@ -76,8 +76,7 @@ a:focus-visible {
   margin-top: 42px;
 }
 
-.project-link,
-.project-placeholder {
+.project-link {
   display: flex;
   min-height: 56px;
   height: 100%;
@@ -107,11 +106,6 @@ a:focus-visible {
 
 .project-link:active {
   transform: translateY(0);
-}
-
-.project-placeholder {
-  color: #999;
-  cursor: default;
 }
 
 .site-navbar {
@@ -212,17 +206,6 @@ img {
   background: #242424;
   color: #ff8000;
 }
-
-.note {
-  margin: 16px 0 0;
-  color: #c9c9c9;
-}
-
-.note + .note {
-  margin-top: 6px;
-  font-style: italic;
-}
-
 
 .portrait-main {
   max-width: 760px;

@@ -6,7 +6,7 @@ function setup() {
   createCanvas(600, 600);
   theater();
 
-  var url = 'https://eternalmodz.github.io/pages/74/diyPhotoshop/popcorn.png';
+  var url = 'https://eternalmodz.github.io/pages/74/work-in-progress/diy-photoshop/popcorn.png';
   if (document.querySelector('script[src="diyps2026.js"]')) {
     url = 'popcorn.png';
   }
