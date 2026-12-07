@@ -25,7 +25,7 @@ function setup() {
 }
 
 function draw() {
-  background('#15242b');
+  background('#1a1a1a');
   drawGrid();
 
   if (gameState === 'begin') {
@@ -154,25 +154,26 @@ function finishGame(won) {
 }
 
 function drawGrid() {
-  stroke('#263940');
+  stroke('#262626');
   strokeWeight(1);
   for (let x = 20; x <= 580; x += 40) line(x, 80, x, 580);
   for (let y = 80; y <= 580; y += 40) line(20, y, 580, y);
-  stroke('#41565b');
+  stroke('#454545');
   noFill();
   rect(20, 80, 560, 500, 8);
 }
 
 function drawScore() {
   noStroke();
-  fill('#f1f8f4');
+  fill('#f3f4f6');
   textSize(23);
   textAlign(LEFT, CENTER);
   text('Score: ' + score + ' / ' + goalCount, 20, 30);
   textAlign(RIGHT, CENTER);
   text(timed ? ceil(timeLeft) + 's' : 'No timer', 580, 30);
   textAlign(CENTER, CENTER);
-  fill('#a7bcb8');
+  fill('#a8a8a8');
+  fill('#ff8000');
   textSize(14);
   text('Turtle Chase', 300, 57);
 }
@@ -181,12 +182,13 @@ function beginScreen() {
   drawTurtle(225, 345, -0.2, 1.8);
   drawGoal(375, 345);
   noStroke();
-  fill('#f1f8f4');
+  fill('#ff8000');
   textSize(44);
   text('Turtle Chase', 300, 190);
+  fill('#f3f4f6');
   textSize(21);
   text('Collect the purple squares.', 300, 245);
-  fill('#a7bcb8');
+  fill('#a8a8a8');
   textSize(18);
   text('Set your goal and start a round below.', 300, 455);
 }
@@ -195,12 +197,12 @@ function endScreen() {
   drawScore();
   drawTurtle(300, 260, 0, 1.8);
   noStroke();
-  fill('#f1f8f4');
+  fill('#f3f4f6');
   textSize(38);
   text(gameState === 'win' ? 'Goal reached!' : 'Time is up', 300, 355);
   textSize(23);
   text('You collected ' + score + ' of ' + goalCount + ' squares.', 300, 408);
-  fill('#a7bcb8');
+  fill('#a8a8a8');
   textSize(18);
   text('Start another round below.', 300, 470);
 }
