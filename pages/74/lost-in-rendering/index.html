@@ -32,19 +32,44 @@
 
   <main class="container project-main">
     <h1 class="page-title">Lost in Rendering</h1>
-    <p class="project-description">For my final project, I wanted to explore how an image changes as it moves between digital environments. I took a photograph in VRChat, intentionally corrupted the JPEG data, and reconstructed the glitched image using Minecraft blocks. Each stage changes how the original image is interpreted, from virtual photography to glitch art to pixel art.</p>
+    <p class="project-description">For my final project, I wanted to explore how an image changes as it moves between digital environments. I took photographs in VRChat, intentionally corrupted the JPEG data, and reconstructed the glitched images using Minecraft blocks. Each stage changes how the original images are interpreted, from virtual photography to glitch art to pixel art.</p>
 
     <h2 class="h4">Virtual Photography</h2>
-    <p class="mb-4">I captured the original image in VRChat, using the virtual environment as the starting point for the artwork.</p>
+    <p class="mb-4">I captured the original images in VRChat, using virtual environments as the starting point for the artwork.</p>
 
     <h2 class="h4">JPEG Databending</h2>
-    <p class="mb-4">I opened the JPEG in Notepad++ and modified its underlying data to intentionally corrupt the image. This technique is known as databending, a form of glitch art that produces visual distortions through direct manipulation of file data rather than applying a filter.</p>
+    <p class="mb-4">I opened the JPEGs in Notepad++ and modified their underlying data to intentionally corrupt the images. This technique is known as databending, a form of glitch art that produces visual distortions through direct manipulation of file data rather than applying a filter.</p>
 
     <h2 class="h4">Minecraft Reconstruction</h2>
-    <p class="mb-4">Using <a href="https://bloxelizer.com/editor/pixelizer" target="_blank" rel="noopener noreferrer">Bloxelizer's Pixelizer</a>, I converted the glitched image into Minecraft blocks based on their colors and textures. The reconstructed artwork can be exported as a playable Minecraft world, allowing the image to be experienced inside another virtual environment.</p>
+    <p class="mb-4">Using <a href="https://bloxelizer.com/editor/pixelizer" target="_blank" rel="noopener noreferrer">Bloxelizer's Pixelizer</a>, I converted the glitched images into Minecraft blocks based on their colors and textures. Each reconstructed artwork was exported as a playable Minecraft world, allowing the images to be experienced inside another virtual environment.</p>
 
-    <h2 class="h4">Final Artwork</h2>
-    <p class="text-white-50 mb-0">Project images coming soon.</p>
+    <section aria-labelledby="final-artwork">
+      <h2 class="h4" id="final-artwork">Final Artwork</h2>
+      <p class="mb-4">Explore the three glitched images and download their corresponding Minecraft worlds.</p>
+      <div class="gallery">
+        <figure class="mb-3">
+          <h3 class="h5 mb-3">Initial</h3>
+          <img class="img-fluid" src="../assets/lost-in-rendering/Lost_in_Rendering_Initial.jpg" alt="Glitched VRChat portrait against a stone wall" width="2048" height="1152" decoding="async">
+          <figcaption class="mt-3">
+            <a class="net-art-link" href="world_files/initial_riptide_world.zip" download aria-label="Download Initial Minecraft world (ZIP)">Download Minecraft World (.zip)</a>
+          </figcaption>
+        </figure>
+        <figure class="mb-3">
+          <h3 class="h5 mb-3">Cabin</h3>
+          <img class="img-fluid" src="../assets/lost-in-rendering/Lost_in_Rendering_Cabin.jpg" alt="Glitched VRChat portrait outside a snowy cabin" width="2048" height="1152" loading="lazy" decoding="async">
+          <figcaption class="mt-3">
+            <a class="net-art-link" href="world_files/cabin_riptide_world.zip" download aria-label="Download Cabin Minecraft world (ZIP)">Download Minecraft World (.zip)</a>
+          </figcaption>
+        </figure>
+        <figure class="mb-3">
+          <h3 class="h5 mb-3">Christmas</h3>
+          <img class="img-fluid" src="../assets/lost-in-rendering/Lost_in_Rendering_Christmas.jpg" alt="Glitched VRChat portrait beside a Christmas tree" width="2048" height="1152" loading="lazy" decoding="async">
+          <figcaption class="mt-3">
+            <a class="net-art-link" href="world_files/christmas_riptide_world.zip" download aria-label="Download Christmas Minecraft world (ZIP)">Download Minecraft World (.zip)</a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
   </main>
 
   <script src="../assets/bootstrap/bootstrap.bundle.min.js"></script>
